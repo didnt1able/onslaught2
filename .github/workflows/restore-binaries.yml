@@ -28,7 +28,7 @@ jobs:
           done
           sha256sum index.wasm index.pck index.png
           echo "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0  index.wasm" | sha256sum -c -
-          echo "1700173270eda55cf16abd620a32c57c7524787677eaf584a65a209c77142407  index.pck" | sha256sum -c -
+          echo "175ee7d3fa653e96ab137a709adc67489441d0738dccba5eed45a239cf1fe7ec  index.pck" | sha256sum -c -
           echo "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e  index.png" | sha256sum -c -
       - name: Commit decoded binaries
         run: |
