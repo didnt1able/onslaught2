@@ -38,7 +38,7 @@ jobs:
           git rm -r --cached b64 >/dev/null || true
           git rm -r b64 || true
           git rm -f _bintest.png || true
-          git commit -m "Decode web binaries for GitHub Pages [skip ci]" || exit 0
+          git commit -m "Decode web binaries for GitHub Pages [skip ci]" || true
           git push origin HEAD:main
           git fetch origin gh-pages || true
           git push origin HEAD:gh-pages
