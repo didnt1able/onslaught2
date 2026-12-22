@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Decode binaries
         run: |
           set -euo pipefail
@@ -38,4 +40,5 @@ jobs:
           git rm -f _bintest.png || true
           git commit -m "Decode web binaries for GitHub Pages [skip ci]" || exit 0
           git push origin HEAD:main
+          git fetch origin gh-pages || true
           git push origin HEAD:gh-pages
