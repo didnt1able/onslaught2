@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Onslaught 2</title>
+		<title>Onslaught 2 — 2027 Remaster</title>
 		<style>
 html, body, #canvas {
 	user-select: none;
@@ -13,88 +13,102 @@ html, body, #canvas {
 	border: 0;
 }
 
-body {
-	color: white;
-	background-color: black;
+html, body {
+	width: 100%;
+	height: 100%;
+	color: #eef6ff;
+	background: radial-gradient(circle at 50% 35%, #131926 0%, #0b0d12 72%);
 	overflow: hidden;
 	touch-action: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 #canvas {
 	display: block;
+	box-shadow: 0 0 42px rgba(48, 210, 255, 0.18), 0 18px 48px rgba(0, 0, 0, 0.72);
+	border-radius: 6px;
 }
 
 #canvas:focus {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
 #status {
-	background-color: #242424;
+	position: fixed;
+	inset: 0;
+	background: radial-gradient(circle at 50% 35%, #131926 0%, #0b0d12 75%);
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+	gap: 18px;
 	visibility: hidden;
+	z-index: 10;
+}
+
+#status-title {
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: #ffffff;
+	text-shadow: 0 0 18px rgba(56, 224, 255, 0.55);
+}
+
+#status-sub {
+	font-size: 12px;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: #5ee6ff;
+	opacity: 0.9;
 }
 
 #status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
 	display: none;
 }
 
 #status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+	width: min(360px, 72vw);
+	height: 8px;
+	border-radius: 999px;
+	overflow: hidden;
+	appearance: none;
+	-webkit-appearance: none;
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(94, 230, 255, 0.35);
+	display: none;
+}
+
+#status-progress::-webkit-progress-bar {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+#status-progress::-webkit-progress-value {
+	background: linear-gradient(90deg, #2bd9ff, #9d5cff);
+	box-shadow: 0 0 12px rgba(43, 217, 255, 0.8);
+}
+
+#status-progress::-moz-progress-bar {
+	background: linear-gradient(90deg, #2bd9ff, #9d5cff);
 }
 
 #status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
+	background-color: #3a1a24;
+	border-radius: 8px;
+	border: 1px solid #ff5c7c;
+	color: #ffdce4;
+	line-height: 1.4;
 	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
+	padding: 0.9rem 1.2rem;
 	text-align: center;
-	z-index: 1;
+	display: none;
 }
 		</style>
-		
 		<link rel="icon" type="image/png" href="index.png">
-</head>
+		
+	</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -105,6 +119,8 @@ body {
 		</noscript>
 
 		<div id="status">
+			<div id="status-title">ONSLAUGHT 2</div>
+			<div id="status-sub">2027 Remaster</div>
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
@@ -112,7 +128,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2224692,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2280660,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -168,36 +184,8 @@ const engine = new Engine(GODOT_CONFIG);
 	});
 
 	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
+		const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+		displayFailureNotice(missingMsg + missing.join('\n'));
 	} else {
 		setStatusMode('progress');
 		engine.startGame({
